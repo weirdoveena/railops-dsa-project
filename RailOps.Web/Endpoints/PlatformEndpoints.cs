@@ -1,4 +1,5 @@
-﻿using RailOps.DataStructures;
+﻿using RailOps.Models;
+using RailOps.Services;
 
 namespace RailOps.Endpoints;
 
@@ -8,62 +9,30 @@ public static class PlatformEndpoints
     {
         // TEMPORARY test routes. Delete these later.
 
-        app.MapGet("/api/test/queue", () =>
+        // Adds three notifications and returns the newest two.
+        app.MapGet("/api/test/notifications", (NotificationService n) =>
         {
-            CustomQueue<string> q = new CustomQueue<string>();
-            q.Enqueue("T101");
-            q.Enqueue("T102");
-            q.Enqueue("T103");
-            string first = q.Dequeue();
-            string next = q.Peek();
-            string[] rest = q.ToArray();
-            return new { first, next, rest, count = q.Count, isEmpty = q.IsEmpty };
+            n.Push("Train T101 is now delayed");
+            n.Push("Incident 1 reported on T102");
+            n.Push("Platform 2 assigned to T103");
+            return n.GetLatest(2);
         });
 
-        app.MapGet("/api/test/queue-empty", () =>
+        // Only reads the latest 10, without adding anything.
+        app.MapGet("/api/test/notifications-read", (NotificationService n) =>
         {
-            CustomQueue<string> q = new CustomQueue<string>();
-            try
-            {
-                q.Dequeue();
-                return "no error (this is wrong)";
-            }
-            catch (InvalidOperationException e)
-            {
-                return "caught: " + e.Message;
-            }
+            return n.GetLatest(10);
         });
 
-        app.MapGet("/api/test/stack", () =>
+        // Records two status changes, then undoes three times.
+        app.MapGet("/api/test/undo", (UndoService u) =>
         {
-            CustomStack<int> s = new CustomStack<int>();
-
-            // 10 items is more than the starting size of 4, so the array grows twice
-            for (int i = 1; i <= 10; i++)
-            {
-                s.Push(i);
-            }
-
-            int pop1 = s.Pop();
-            int pop2 = s.Pop();
-            int pop3 = s.Pop();
-            int top = s.Peek();
-            int[] topFirst = s.ToArray();
-            return new { pop1, pop2, pop3, top, topFirst, count = s.Count, isEmpty = s.IsEmpty };
-        });
-
-        app.MapGet("/api/test/stack-empty", () =>
-        {
-            CustomStack<int> s = new CustomStack<int>();
-            try
-            {
-                s.Pop();
-                return "no error (this is wrong)";
-            }
-            catch (InvalidOperationException e)
-            {
-                return "caught: " + e.Message;
-            }
+            u.Record("T101", TrainStatus.OnTime, 0);
+            u.Record("T101", TrainStatus.Delayed, 15);
+            UndoRecord? first = u.Undo();
+            UndoRecord? second = u.Undo();
+            UndoRecord? third = u.Undo();
+            return new { first, second, third };
         });
     }
 }
