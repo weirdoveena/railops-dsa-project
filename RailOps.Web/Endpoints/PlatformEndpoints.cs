@@ -6,7 +6,8 @@ public static class PlatformEndpoints
 {
     public static void MapPlatformEndpoints(this WebApplication app)
     {
-        // TEMPORARY test routes for CustomQueue. Delete these later.
+        // TEMPORARY test routes. Delete these later.
+
         app.MapGet("/api/test/queue", () =>
         {
             CustomQueue<string> q = new CustomQueue<string>();
@@ -25,6 +26,38 @@ public static class PlatformEndpoints
             try
             {
                 q.Dequeue();
+                return "no error (this is wrong)";
+            }
+            catch (InvalidOperationException e)
+            {
+                return "caught: " + e.Message;
+            }
+        });
+
+        app.MapGet("/api/test/stack", () =>
+        {
+            CustomStack<int> s = new CustomStack<int>();
+
+            // 10 items is more than the starting size of 4, so the array grows twice
+            for (int i = 1; i <= 10; i++)
+            {
+                s.Push(i);
+            }
+
+            int pop1 = s.Pop();
+            int pop2 = s.Pop();
+            int pop3 = s.Pop();
+            int top = s.Peek();
+            int[] topFirst = s.ToArray();
+            return new { pop1, pop2, pop3, top, topFirst, count = s.Count, isEmpty = s.IsEmpty };
+        });
+
+        app.MapGet("/api/test/stack-empty", () =>
+        {
+            CustomStack<int> s = new CustomStack<int>();
+            try
+            {
+                s.Pop();
                 return "no error (this is wrong)";
             }
             catch (InvalidOperationException e)
