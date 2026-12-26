@@ -9,10 +9,30 @@
     <div class="container">
         <h1>Platforms</h1>
         <div id="message"></div>
-        <div class="card">This page is built by member 153.</div>
+
+        <div class="card">
+            <h3>Train arrives</h3>
+            <input type="text" id="trainId" placeholder="Train id, e.g. T101" />
+            <button onclick="arriveTrain()">Arrive</button>
+        </div>
+
+        <h3>Platforms</h3>
+        <div id="platformList"></div>
+
+        <div class="card">
+            <h3>Waiting queue (first train waits longest)</h3>
+            <ol id="waitingList"></ol>
+        </div>
+
+        <div class="card">
+            <h3>Notifications (newest first)</h3>
+            <ul id="notificationList"></ul>
+            <button onclick="undoLast()">Undo last train status change</button>
+        </div>
     </div>
 
     <script src="/js/common.js"></script>
+    <script src="/js/platforms.js"></script>
     <script>renderNav();</script>
 </body>
 </html>
