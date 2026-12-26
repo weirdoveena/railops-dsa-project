@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="RailOps.Core/RailOps.Core.csproj" />
+  <Project Path="RailOps.Web/RailOps.Web.csproj" />
+</Solution>
