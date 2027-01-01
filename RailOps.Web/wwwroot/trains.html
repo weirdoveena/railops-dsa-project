@@ -5,14 +5,74 @@
     <title>Trains - RailOps</title>
     <link rel="stylesheet" href="/css/style.css" />
 </head>
+
 <body>
     <div class="container">
-        <h1>Trains</h1>
+
+        <h1>Train Management</h1>
+
         <div id="message"></div>
-        <div class="card">This page is built by member 131.</div>
+
+        <!-- Add Train -->
+        <div class="card">
+            <h2>Add Train</h2>
+
+            <input id="trainId" placeholder="Train ID" />
+
+            <input id="trainName" placeholder="Train Name" />
+
+            <label>Departure Time</label>
+            <input type="time" id="departure" />
+
+            <button onclick="addTrain()">Add Train</button>
+        </div>
+
+        <!-- Sorting and Searching -->
+        <div class="card">
+            <h2>Sort and Search</h2>
+
+            <button onclick="loadTrains()">All Trains</button>
+
+            <button onclick="sortDelay()">Sort by Delay</button>
+
+            <button onclick="sortDeparture()">Sort by Departure</button>
+
+            <input type="time" id="searchTime" />
+
+            <button onclick="searchTrain()">Search</button>
+
+            <button onclick="undoChange()">Undo</button>
+        </div>
+
+        <!-- Train List -->
+        <div class="card">
+            <h2>Train List</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Status</th>
+                        <th>Delay</th>
+                        <th>Departure</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody id="trainList"></tbody>
+            </table>
+        </div>
+
     </div>
 
     <script src="/js/common.js"></script>
-    <script>renderNav();</script>
+    <script src="/js/trains.js"></script>
+
+    <script>
+        renderNav();
+        loadTrains();
+    </script>
+
 </body>
 </html>
