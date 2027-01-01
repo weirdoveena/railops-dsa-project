@@ -1,18 +1,62 @@
-﻿<!DOCTYPE html>
+﻿
+<!DOCTYPE html>
 <html>
 <head>
     <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Incidents - RailOps</title>
     <link rel="stylesheet" href="/css/style.css" />
 </head>
 <body>
     <div class="container">
-        <h1>Incidents</h1>
+        <h1>Incident Management</h1>
         <div id="message"></div>
-        <div class="card">This page is built by member 123.</div>
+
+        <div class="card">
+            <h2>Report New Incident</h2>
+
+            <label for="trainId">Train ID:</label>
+            <input type="text" id="trainId" placeholder="Enter train ID" />
+
+            <br /><br />
+
+            <label for="description">Description:</label>
+            <input type="text" id="description" placeholder="Describe the incident" />
+
+            <br /><br />
+
+            <label for="severity">Severity:</label>
+            <select id="severity">
+                <option value="1">1 - Critical</option>
+                <option value="2">2 - Medium</option>
+                <option value="3">3 - Low</option>
+            </select>
+
+            <br /><br />
+
+            <button onclick="reportIncident()">Report Incident</button>
+        </div>
+
+        <div class="card">
+            <h2>Next Incident</h2>
+            <div id="nextIncident">Loading...</div>
+            <button onclick="loadNextIncident()">Refresh Next Incident</button>
+            <button onclick="handleNextIncident()">Handle Next Incident</button>
+        </div>
+
+        <div class="card">
+            <h2>Pending Incidents</h2>
+            <div id="pendingList">Loading...</div>
+        </div>
+
+        <div class="card">
+            <h2>Resolved Incidents</h2>
+            <div id="resolvedList">Loading...</div>
+        </div>
     </div>
 
     <script src="/js/common.js"></script>
     <script>renderNav();</script>
+    <script src="/js/incidents.js"></script>
 </body>
 </html>
